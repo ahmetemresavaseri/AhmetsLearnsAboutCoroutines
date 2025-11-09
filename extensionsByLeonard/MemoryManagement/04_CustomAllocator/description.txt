@@ -1,0 +1,65 @@
+CUSTOM MEMORY ALLOCATOR
+========================
+
+DIFFICULTY: Hard
+ESTIMATED TIME: 90-120 minutes
+
+OBJECTIVE:
+Implement a simple custom memory allocator to understand how malloc/free work internally.
+
+LEARNING GOALS:
+- Memory management algorithms (first-fit, best-fit)
+- Free list management
+- Coalescing adjacent free blocks
+- Memory fragmentation
+- Metadata overhead
+
+REQUIREMENTS:
+Implement a simple allocator with a fixed memory pool:
+
+1. void allocator_init(size_t pool_size)
+   - Initialize allocator with a fixed-size memory pool
+
+2. void* my_malloc(size_t size)
+   - Allocate memory from the pool
+   - Implement first-fit or best-fit strategy
+   - Return NULL if not enough space
+
+3. void my_free(void* ptr)
+   - Mark memory as free
+   - Coalesce adjacent free blocks
+
+4. void print_memory_map()
+   - Debug function to visualize allocated/free blocks
+
+DESIGN:
+Use a free list with metadata blocks:
+
+struct BlockHeader {
+    size_t size;
+    int is_free;
+    struct BlockHeader* next;
+};
+
+MEMORY LAYOUT:
+[Header][User Data][Header][User Data]...
+
+STRATEGIES:
+- First-fit: Use first block large enough
+- Best-fit: Use smallest block that fits
+- Coalescing: Merge adjacent free blocks
+
+BONUS CHALLENGES:
+- Implement block splitting (split large blocks)
+- Add alignment support
+- Track statistics (allocations, frees, fragmentation)
+- Detect double-free and use-after-free
+
+COMPILATION:
+gcc -Wall -Wextra -g -o test_allocator test_allocator.c allocator.c
+
+TIPS:
+- Start simple, then add features
+- Draw diagrams of memory layout
+- Test with various allocation patterns
+- Consider edge cases (allocating entire pool, zero-size, etc.)

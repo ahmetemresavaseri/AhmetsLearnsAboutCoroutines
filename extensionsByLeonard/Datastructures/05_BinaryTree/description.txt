@@ -1,0 +1,41 @@
+BINARY SEARCH TREE
+==================
+
+DIFFICULTY: Medium-Hard
+ESTIMATED TIME: 60-90 minutes
+
+OBJECTIVE:
+Implement a Binary Search Tree (BST) with insertion, deletion, and traversal operations.
+
+LEARNING GOALS:
+- Understanding tree structures and recursion
+- Working with multiple pointers (left, right, parent)
+- Implementing recursive algorithms
+- Handling complex deletion cases
+
+REQUIREMENTS:
+1. BST* create_bst() - Create empty tree
+2. void insert(BST* tree, int value) - Insert maintaining BST property
+3. int search(BST* tree, int value) - Return 1 if found
+4. void delete_node(BST* tree, int value) - Remove node (handle 3 cases)
+5. int find_min(BST* tree, int* success) - Find minimum value
+6. int find_max(BST* tree, int* success) - Find maximum value
+7. void inorder_traversal(BST* tree, int* arr, int* index) - Left-Root-Right
+8. void preorder_traversal(BST* tree, int* arr, int* index) - Root-Left-Right
+9. void postorder_traversal(BST* tree, int* arr, int* index) - Left-Right-Root
+10. int height(BST* tree) - Return height of tree
+11. void destroy_bst(BST* tree) - Free all nodes
+
+DELETION CASES:
+- Node with no children (leaf)
+- Node with one child
+- Node with two children (replace with inorder successor/predecessor)
+
+TIPS:
+- Draw trees on paper to visualize operations
+- Recursion is your friend for tree operations
+- For deletion with two children, find the minimum in right subtree
+- Remember to update parent pointers if you're using them
+
+COMPILATION:
+gcc -Wall -Wextra -g -o test_bst test_bst.c bst.c

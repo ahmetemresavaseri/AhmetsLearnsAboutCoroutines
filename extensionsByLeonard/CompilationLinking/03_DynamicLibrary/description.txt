@@ -1,0 +1,76 @@
+CREATING AND USING DYNAMIC LIBRARIES
+=====================================
+
+DIFFICULTY: Medium-Hard
+ESTIMATED TIME: 60 minutes
+
+OBJECTIVE:
+Learn to create and use dynamic/shared libraries (.so on Linux, .dylib on Mac, .dll on Windows).
+
+LEARNING GOALS:
+- What is a dynamic/shared library
+- Creating shared libraries with -fPIC and -shared
+- Runtime vs link-time library loading
+- Setting LD_LIBRARY_PATH
+- Understanding dlopen/dlsym (optional advanced)
+
+WHAT IS A DYNAMIC LIBRARY?
+A library loaded at runtime, shared between multiple programs in memory.
+
+ADVANTAGES:
+- Smaller executables
+- Updates don't require recompilation
+- Shared memory between processes
+- Plugin architectures
+
+DISADVANTAGES:
+- Runtime dependencies
+- Slightly slower (dynamic loading overhead)
+- Version compatibility issues
+
+TASK:
+Create a shared library "libstring_utils.so" with string utilities.
+
+STEPS:
+
+1. CREATE LIBRARY SOURCE FILES
+   string_utils.h
+   reverse.c    - Reverse a string in-place
+   uppercase.c  - Convert string to uppercase
+   count.c      - Count occurrences of a character
+
+2. COMPILE WITH POSITION-INDEPENDENT CODE (-fPIC)
+   gcc -c -Wall -Wextra -fPIC reverse.c -o reverse.o
+   gcc -c -Wall -Wextra -fPIC uppercase.c -o uppercase.o
+   gcc -c -Wall -Wextra -fPIC count.c -o count.o
+
+   -fPIC: Position Independent Code (required for shared libraries)
+
+3. CREATE SHARED LIBRARY
+   gcc -shared -o libstring_utils.so reverse.o uppercase.o count.o
+
+4. COMPILE PROGRAM USING THE LIBRARY
+   gcc main.c -L. -lstring_utils -o stringprog
+
+5. RUN THE PROGRAM
+   # Option 1: Set LD_LIBRARY_PATH
+   export LD_LIBRARY_PATH=.:$LD_LIBRARY_PATH
+   ./stringprog
+
+   # Option 2: Use rpath (embed library path)
+   gcc main.c -L. -lstring_utils -Wl,-rpath,. -o stringprog
+   ./stringprog
+
+6. INSPECT THE LIBRARY
+   ldd stringprog           # Show dynamic dependencies
+   nm -D libstring_utils.so # Show exported symbols
+
+TIPS:
+- -fPIC is crucial for shared libraries
+- -shared creates the .so file
+- LD_LIBRARY_PATH tells the loader where to find libraries at runtime
+- Use -Wl,-rpath to embed library search paths
+- On Mac, use .dylib instead of .so and DYLD_LIBRARY_PATH
+
+BONUS:
+Research dlopen() and dlsym() for loading libraries at runtime (plugin systems).

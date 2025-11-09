@@ -1,0 +1,51 @@
+HASH TABLE IMPLEMENTATION
+=========================
+
+DIFFICULTY: Hard
+ESTIMATED TIME: 90-120 minutes
+
+OBJECTIVE:
+Implement a hash table with chaining for collision resolution.
+
+LEARNING GOALS:
+- Understanding hash functions
+- Collision resolution strategies (chaining)
+- Load factor and resizing
+- Tradeoffs between time and space complexity
+
+REQUIREMENTS:
+1. HashTable* create_table(size_t capacity)
+2. void insert(HashTable* table, const char* key, int value)
+3. int get(HashTable* table, const char* key, int* success)
+4. void delete_key(HashTable* table, const char* key)
+5. int contains(HashTable* table, const char* key)
+6. size_t size(HashTable* table)
+7. void destroy_table(HashTable* table)
+
+ADVANCED (BONUS):
+8. void resize_table(HashTable* table, size_t new_capacity)
+9. Implement automatic resizing when load factor > 0.75
+
+COLLISION RESOLUTION:
+Use chaining (linked list at each bucket)
+
+HASH FUNCTION:
+Implement a simple hash function for strings (e.g., djb2 or similar)
+
+TIPS:
+- A good hash function distributes keys uniformly
+- Load factor = number of elements / capacity
+- Resize when load factor gets too high
+- Don't forget to free all chains and keys
+
+EXAMPLE HASH FUNCTION:
+unsigned long hash(const char* str) {
+    unsigned long hash = 5381;
+    int c;
+    while ((c = *str++))
+        hash = ((hash << 5) + hash) + c;
+    return hash;
+}
+
+COMPILATION:
+gcc -Wall -Wextra -g -o test_hashtable test_hashtable.c hashtable.c

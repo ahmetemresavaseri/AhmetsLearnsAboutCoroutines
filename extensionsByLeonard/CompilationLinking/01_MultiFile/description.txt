@@ -1,0 +1,58 @@
+MULTI-FILE C PROJECT
+====================
+
+DIFFICULTY: Easy
+ESTIMATED TIME: 30 minutes
+
+OBJECTIVE:
+Learn to organize C code across multiple files and compile them correctly.
+
+LEARNING GOALS:
+- Separating interface (.h) from implementation (.c)
+- Include guards to prevent multiple inclusion
+- Compilation phases: preprocessing, compiling, linking
+- Compiling multiple .c files together
+- Understanding extern keyword
+
+TASK:
+Create a simple calculator program split across multiple files:
+
+FILES TO CREATE:
+1. calculator.h   - Function declarations
+2. add.c          - Addition implementation
+3. subtract.c     - Subtraction implementation
+4. multiply.c     - Multiplication implementation
+5. divide.c       - Division implementation
+6. main.c         - Main program
+
+FUNCTION SIGNATURES:
+int add(int a, int b);
+int subtract(int a, int b);
+int multiply(int a, int b);
+float divide(int a, int b);  // Returns float to handle division
+
+REQUIREMENTS:
+- Use proper include guards in .h files
+- No warnings with -Wall -Wextra
+- Handle division by zero
+
+COMPILATION STEPS:
+
+Step 1: Compile each .c file to object file
+gcc -c -Wall -Wextra add.c -o add.o
+gcc -c -Wall -Wextra subtract.c -o subtract.o
+gcc -c -Wall -Wextra multiply.c -o multiply.o
+gcc -c -Wall -Wextra divide.c -o divide.o
+gcc -c -Wall -Wextra main.c -o main.o
+
+Step 2: Link all object files
+gcc add.o subtract.o multiply.o divide.o main.o -o calculator
+
+Alternative (one command):
+gcc -Wall -Wextra main.c add.c subtract.c multiply.c divide.c -o calculator
+
+TIPS:
+- Include guards prevent multiple inclusion: #ifndef HEADER_H #define HEADER_H ... #endif
+- .h files contain declarations, .c files contain definitions
+- Only compile .c files, never compile .h files
+- main.c should #include "calculator.h"

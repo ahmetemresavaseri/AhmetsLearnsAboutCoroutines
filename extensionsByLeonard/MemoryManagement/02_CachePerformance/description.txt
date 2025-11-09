@@ -1,0 +1,57 @@
+CACHE-FRIENDLY CODE AND PERFORMANCE
+====================================
+
+DIFFICULTY: Medium
+ESTIMATED TIME: 60 minutes
+
+OBJECTIVE:
+Understand how memory access patterns affect performance through CPU cache behavior.
+
+LEARNING GOALS:
+- Row-major vs column-major traversal
+- Cache locality (spatial and temporal)
+- Measuring performance differences
+- Array of Structures (AoS) vs Structure of Arrays (SoA)
+
+TASKS:
+
+1. MATRIX TRAVERSAL
+   Implement two functions:
+   - sum_row_major(int** matrix, int rows, int cols)
+   - sum_column_major(int** matrix, int rows, int cols)
+
+   Measure the performance difference!
+
+2. AoS vs SoA
+   Compare performance of:
+   - Array of Structures: struct Point { int x, y, z; } points[N];
+   - Structure of Arrays: struct { int x[N], y[N], z[N]; } points;
+
+   Implement both and measure which is faster for summing all x coordinates.
+
+3. DATA STRUCTURE ALIGNMENT
+   Observe the size differences:
+   - struct { char c; int i; char c2; }
+   - struct { int i; char c; char c2; }
+
+MEASURING PERFORMANCE:
+Use clock() or clock_gettime() to measure execution time.
+
+#include <time.h>
+
+clock_t start = clock();
+// ... your code ...
+clock_t end = clock();
+double cpu_time = ((double) (end - start)) / CLOCKS_PER_SEC;
+
+TIPS:
+- Use large arrays (10000x10000) to see measurable differences
+- Run multiple iterations to get reliable measurements
+- Compiler optimizations can affect results (try -O0 vs -O3)
+- Access memory sequentially when possible
+
+COMPILATION:
+gcc -Wall -Wextra -O0 -o cache_test cache_test.c
+gcc -Wall -Wextra -O3 -o cache_test_opt cache_test.c
+
+Compare the results!

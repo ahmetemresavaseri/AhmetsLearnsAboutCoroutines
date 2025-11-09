@@ -1,0 +1,52 @@
+STRING PROBLEMS
+===============
+
+DIFFICULTY: Easy-Medium
+ESTIMATED TIME: 60 minutes
+
+OBJECTIVE:
+Master string manipulation in C without using library functions (where specified).
+
+PROBLEMS:
+
+1. STRING LENGTH
+   int my_strlen(const char* str);
+   Implement strlen without using string.h
+
+2. STRING COPY
+   char* my_strcpy(char* dest, const char* src);
+   Implement strcpy without using string.h
+
+3. STRING COMPARE
+   int my_strcmp(const char* s1, const char* s2);
+   Implement strcmp (return 0 if equal, <0 if s1<s2, >0 if s1>s2)
+
+4. IS PALINDROME
+   int is_palindrome(const char* str);
+   Check if string is a palindrome (ignore case and spaces)
+   Example: "A man a plan a canal Panama" -> 1
+
+5. REVERSE WORDS
+   void reverse_words(char* str);
+   Reverse the order of words in a string
+   Example: "hello world" -> "world hello"
+
+6. ANAGRAM CHECK
+   int are_anagrams(const char* s1, const char* s2);
+   Check if two strings are anagrams
+   Example: "listen" and "silent" -> 1
+
+7. FIRST NON-REPEATING CHAR
+   char first_non_repeating(const char* str);
+   Find first character that appears only once
+   Example: "aabbcde" -> 'c'
+
+TIPS:
+- Remember strings in C are null-terminated
+- Be careful with buffer sizes
+- Consider using helper arrays (e.g., for character counting)
+- Think about ASCII values for comparisons
+- Don't modify const strings
+
+COMPILATION:
+gcc -Wall -Wextra -g -o string_problems string_problems.c test_strings.c

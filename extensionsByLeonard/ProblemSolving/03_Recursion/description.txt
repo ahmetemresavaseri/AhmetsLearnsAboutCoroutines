@@ -1,0 +1,65 @@
+RECURSION PROBLEMS
+==================
+
+DIFFICULTY: Medium
+ESTIMATED TIME: 60-75 minutes
+
+OBJECTIVE:
+Master recursive thinking and implementation.
+
+LEARNING GOALS:
+- Understanding base cases and recursive cases
+- Stack overflow risks
+- Tail recursion optimization
+- Converting iteration to recursion
+
+PROBLEMS:
+
+1. FACTORIAL
+   int factorial(int n);
+   Calculate n! recursively
+
+2. FIBONACCI
+   int fibonacci(int n);
+   Calculate nth Fibonacci number recursively
+
+3. POWER
+   int power(int base, int exp);
+   Calculate base^exp using recursion
+   BONUS: Implement using O(log n) complexity
+
+4. SUM OF DIGITS
+   int sum_digits(int n);
+   Sum all digits of a number recursively
+   Example: 1234 -> 10
+
+5. PALINDROME CHECK
+   int is_palindrome_recursive(const char* str, int start, int end);
+   Check if string is palindrome using recursion
+
+6. BINARY SEARCH
+   int binary_search(int* arr, int left, int right, int target);
+   Implement binary search recursively
+
+7. TOWER OF HANOI
+   void tower_of_hanoi(int n, char from, char to, char aux);
+   Print moves to solve Tower of Hanoi puzzle
+
+8. GENERATE PERMUTATIONS
+   void permute(char* str, int left, int right);
+   Generate all permutations of a string
+
+TIPS:
+- Always have a base case to prevent infinite recursion
+- Each recursive call should move toward the base case
+- Visualize the call stack
+- Some problems are easier with recursion, others with iteration
+- Watch out for exponential time complexity (e.g., naive Fibonacci)
+
+CHALLENGES:
+- Can you convert recursive Fibonacci to iterative?
+- Can you implement memoization for Fibonacci?
+- What's the maximum recursion depth before stack overflow?
+
+COMPILATION:
+gcc -Wall -Wextra -g -o recursion recursion.c test_recursion.c

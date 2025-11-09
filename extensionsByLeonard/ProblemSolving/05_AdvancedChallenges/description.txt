@@ -1,0 +1,71 @@
+=ADVANCED CHALLENGES
+====================
+
+DIFFICULTY: Hard
+ESTIMATED TIME: 2-4 hours total
+
+OBJECTIVE:
+Tackle complex algorithmic problems that combine multiple concepts.
+
+CHALLENGES:
+
+1. IMPLEMENT QUICKSORT
+   void quicksort(int* arr, int low, int high);
+   Implement the quicksort algorithm recursively
+   - Choose a pivot
+   - Partition array around pivot
+   - Recursively sort subarrays
+   Time complexity: O(n log n) average, O(n²) worst
+
+2. LRU CACHE
+   Design and implement an LRU (Least Recently Used) cache
+   - get(key): Get value (mark as recently used)
+   - put(key, value): Insert/update (evict LRU if full)
+   - Use hash table + doubly linked list
+   - O(1) time for both operations
+
+3. EXPRESSION EVALUATOR
+   int evaluate(const char* expr);
+   Evaluate arithmetic expressions with +, -, *, /, ()
+   Example: "3 + 5 * (2 - 8)" -> -27
+   - Implement using two stacks (operators and operands)
+   - Handle operator precedence
+   - Handle parentheses
+
+4. GRAPH REPRESENTATION & TRAVERSAL
+   Implement:
+   - Graph structure (adjacency list)
+   - Depth-First Search (DFS)
+   - Breadth-First Search (BFS)
+   - Cycle detection
+   - Connected components
+
+5. TRIE (PREFIX TREE)
+   Implement a trie for efficient string operations:
+   - insert(word): Add word to trie
+   - search(word): Check if word exists
+   - starts_with(prefix): Check if any word has prefix
+   - delete(word): Remove word from trie
+   Use case: Autocomplete, spell checker
+
+6. SUDOKU SOLVER
+   int solve_sudoku(int board[9][9]);
+   Solve a 9x9 Sudoku puzzle using backtracking
+   - Check if placement is valid
+   - Recursively try numbers 1-9
+   - Backtrack if no valid solution
+
+TIPS:
+- Break down complex problems into smaller functions
+- Write helper functions for repetitive tasks
+- Draw diagrams to visualize algorithms
+- Test with edge cases
+- Start simple, then optimize
+
+RESEARCH TOPICS:
+- Dynamic programming
+- Graph algorithms (Dijkstra, A*)
+- Advanced tree structures (AVL, Red-Black)
+- String matching (KMP, Rabin-Karp)
+
+Each challenge should be in its own file for clarity.

@@ -1,0 +1,61 @@
+STACK IMPLEMENTATION (LIFO)
+============================
+
+DIFFICULTY: Easy
+ESTIMATED TIME: 30 minutes
+
+OBJECTIVE:
+Implement a stack data structure using either an array or linked list approach.
+Stack follows Last-In-First-Out (LIFO) principle.
+
+LEARNING GOALS:
+- Understanding LIFO principle
+- Implementing a constrained interface (only top access)
+- Choice between array-based or linked-list-based implementation
+- Managing overflow/underflow conditions
+
+REQUIREMENTS:
+Implement the following functions in stack.c:
+
+1. Stack* create_stack()
+   - Initialize an empty stack
+
+2. void push(Stack* stack, int value)
+   - Add element to top of stack
+
+3. int pop(Stack* stack, int* success)
+   - Remove and return top element
+   - Set success to 0 if stack is empty
+
+4. int peek(Stack* stack, int* success)
+   - Return top element without removing it
+   - Set success to 0 if stack is empty
+
+5. int is_empty(Stack* stack)
+   - Return 1 if empty, 0 otherwise
+
+6. size_t size(Stack* stack)
+   - Return number of elements
+
+7. void destroy_stack(Stack* stack)
+   - Free all allocated memory
+
+DESIGN CHOICE:
+You can implement the stack using:
+- Array-based (reuse your dynamic array knowledge)
+- Linked-list-based (reuse your linked list knowledge)
+
+Think about the trade-offs of each approach!
+
+BONUS CHALLENGE:
+Implement a function to check balanced parentheses using your stack:
+int is_balanced(const char* expression)
+
+Example: "((()))" -> 1 (balanced)
+         "(()"    -> 0 (not balanced)
+
+COMPILATION:
+gcc -Wall -Wextra -g -o test_stack test_stack.c stack.c
+
+RUNNING TESTS:
+./test_stack

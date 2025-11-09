@@ -1,0 +1,71 @@
+CREATING AND USING STATIC LIBRARIES
+====================================
+
+DIFFICULTY: Medium
+ESTIMATED TIME: 45 minutes
+
+OBJECTIVE:
+Learn to create and link static libraries (.a files on Unix, .lib on Windows).
+
+LEARNING GOALS:
+- What is a static library
+- Creating static libraries with ar (archiver)
+- Linking against static libraries
+- Understanding library naming conventions (lib*.a)
+- Static linking vs dynamic linking
+
+WHAT IS A STATIC LIBRARY?
+A collection of object files (.o) bundled together. Code is copied into the final
+executable at link time.
+
+ADVANTAGES:
+- No runtime dependencies
+- Slightly faster (no dynamic loading)
+- Self-contained executable
+
+DISADVANTAGES:
+- Larger executable size
+- Updates require recompilation
+- Code duplication across programs
+
+TASK:
+Create a static library "libmymath.a" with math utilities, then use it in a program.
+
+STEPS:
+
+1. CREATE LIBRARY SOURCE FILES
+   mymath.h  - Interface
+   power.c   - Implement int power(int base, int exp)
+   factorial.c - Implement int factorial(int n)
+   fibonacci.c - Implement int fibonacci(int n)
+
+2. COMPILE TO OBJECT FILES
+   gcc -c -Wall -Wextra power.c -o power.o
+   gcc -c -Wall -Wextra factorial.c -o factorial.o
+   gcc -c -Wall -Wextra fibonacci.c -o fibonacci.o
+
+3. CREATE STATIC LIBRARY
+   ar rcs libmymath.a power.o factorial.o fibonacci.o
+
+   ar flags:
+   - r: insert/replace files in archive
+   - c: create archive
+   - s: create index (for faster linking)
+
+4. USE THE LIBRARY
+   gcc main.c -L. -lmymath -o mathprog
+
+   Flags:
+   - L.: Look for libraries in current directory
+   - lmymath: Link against libmymath.a
+   - Naming convention: -lNAME looks for libNAME.a
+
+5. VERIFY CONTENTS (optional)
+   ar -t libmymath.a    # List contents
+   nm libmymath.a       # Show symbols
+
+TIPS:
+- Library name must start with "lib"
+- Use -l flag without "lib" prefix: -lmymath not -llibmymath
+- Order matters: libraries should come after source files
+- Use -L to specify library search paths

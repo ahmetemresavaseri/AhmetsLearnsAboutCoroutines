@@ -1,0 +1,55 @@
+DYNAMIC ARRAY IMPLEMENTATION
+============================
+
+DIFFICULTY: Easy
+ESTIMATED TIME: 30-45 minutes
+
+OBJECTIVE:
+Implement a dynamic array (similar to C++'s vector or Java's ArrayList) that automatically
+resizes when it reaches capacity.
+
+LEARNING GOALS:
+- Understanding dynamic memory allocation with malloc/realloc/free
+- Managing capacity vs. size
+- Implementing automatic resizing strategies
+- Proper memory cleanup to avoid leaks
+
+REQUIREMENTS:
+Implement the following functions in dynamic_array.c:
+
+1. DynamicArray* create_array(size_t initial_capacity)
+   - Allocate and initialize a new dynamic array
+   - Set initial capacity and size to 0
+
+2. void push(DynamicArray* arr, int value)
+   - Add element to the end of the array
+   - If array is full, double the capacity using realloc
+
+3. int pop(DynamicArray* arr, int* success)
+   - Remove and return the last element
+   - Set success flag to 1 if successful, 0 if array is empty
+
+4. int get(DynamicArray* arr, size_t index, int* success)
+   - Get element at index
+   - Set success flag appropriately
+
+5. size_t size(DynamicArray* arr)
+   - Return current number of elements
+
+6. size_t capacity(DynamicArray* arr)
+   - Return current capacity
+
+7. void destroy_array(DynamicArray* arr)
+   - Free all allocated memory
+
+TIPS:
+- A good growth strategy is to double capacity when full
+- Don't forget to check malloc/realloc return values
+- Always free memory when done
+- Consider what happens when capacity is 0
+
+COMPILATION:
+gcc -Wall -Wextra -g -o test_dynamic_array test_dynamic_array.c dynamic_array.c
+
+RUNNING TESTS:
+./test_dynamic_array

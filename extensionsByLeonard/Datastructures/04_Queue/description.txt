@@ -1,0 +1,33 @@
+QUEUE IMPLEMENTATION (FIFO)
+============================
+
+DIFFICULTY: Easy-Medium
+ESTIMATED TIME: 30-40 minutes
+
+OBJECTIVE:
+Implement a queue data structure using either an array (circular buffer) or linked list.
+Queue follows First-In-First-Out (FIFO) principle.
+
+LEARNING GOALS:
+- Understanding FIFO principle
+- Implementing circular buffer (if using array)
+- Managing front and rear pointers
+- Handling wrap-around in circular arrays
+
+REQUIREMENTS:
+1. Queue* create_queue()
+2. void enqueue(Queue* queue, int value) - Add to rear
+3. int dequeue(Queue* queue, int* success) - Remove from front
+4. int front(Queue* queue, int* success) - Peek at front
+5. int is_empty(Queue* queue)
+6. size_t size(Queue* queue)
+7. void destroy_queue(Queue* queue)
+
+DESIGN CHOICE:
+- Circular array (more cache-friendly, fixed or dynamic size)
+- Linked list (simpler, truly dynamic)
+
+BONUS: Implement a function to reverse a queue using only queue operations and a stack
+
+COMPILATION:
+gcc -Wall -Wextra -g -o test_queue test_queue.c queue.c

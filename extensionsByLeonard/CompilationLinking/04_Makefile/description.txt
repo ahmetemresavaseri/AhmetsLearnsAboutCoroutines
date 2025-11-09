@@ -1,0 +1,93 @@
+WRITING MAKEFILES
+=================
+
+DIFFICULTY: Medium
+ESTIMATED TIME: 60 minutes
+
+OBJECTIVE:
+Learn to automate builds using make and Makefiles.
+
+LEARNING GOALS:
+- Makefile syntax (targets, dependencies, recipes)
+- Automatic variables ($@, $<, $^)
+- Pattern rules (%.o: %.c)
+- Phony targets (.PHONY)
+- Efficient incremental builds
+
+MAKEFILE BASICS:
+
+target: dependencies
+	recipe
+
+Example:
+program: main.o utils.o
+	gcc main.o utils.o -o program
+
+main.o: main.c utils.h
+	gcc -c main.c
+
+AUTOMATIC VARIABLES:
+$@  - Target name
+$<  - First dependency
+$^  - All dependencies
+$*  - Stem of pattern match
+
+TASK:
+Write a complete Makefile for a multi-file project with:
+- Multiple source files
+- A static library
+- Automatic dependency tracking
+- Clean target
+- Debug and release configurations
+
+PROJECT STRUCTURE:
+src/
+  main.c
+  parser.c
+  lexer.c
+include/
+  parser.h
+  lexer.h
+
+REQUIREMENTS:
+1. Target: all (default, builds everything)
+2. Target: clean (removes all generated files)
+3. Target: debug (compile with -g -O0)
+4. Target: release (compile with -O3)
+5. Pattern rule for .o files
+6. Automatic recompilation when headers change
+
+EXAMPLE MAKEFILE SKELETON:
+
+CC = gcc
+CFLAGS = -Wall -Wextra -Iinclude
+LDFLAGS =
+
+SRCS = main.c parser.c lexer.c
+OBJS = $(SRCS:.c=.o)
+TARGET = myprogram
+
+all: $(TARGET)
+
+$(TARGET): $(OBJS)
+	$(CC) $(OBJS) -o $@ $(LDFLAGS)
+
+%.o: %.c
+	$(CC) $(CFLAGS) -c $< -o $@
+
+clean:
+	rm -f $(OBJS) $(TARGET)
+
+.PHONY: all clean
+
+TIPS:
+- Use tabs (not spaces) for recipe indentation
+- make -n shows commands without executing
+- make -B forces rebuild of everything
+- Use variables for compiler flags to easily switch configurations
+- .PHONY prevents conflicts with files named "clean" or "all"
+
+ADVANCED:
+- Auto-generate dependencies with gcc -MM
+- Separate build directory
+- Installation target

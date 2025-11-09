@@ -1,0 +1,70 @@
+MEMORY POOL ALLOCATOR
+=====================
+
+DIFFICULTY: Medium-Hard
+ESTIMATED TIME: 60-90 minutes
+
+OBJECTIVE:
+Implement a memory pool allocator optimized for fixed-size allocations.
+
+LEARNING GOALS:
+- Understanding memory pools vs general allocators
+- Fast O(1) allocation and deallocation
+- Reducing fragmentation
+- Cache-friendly allocation patterns
+- Use cases for memory pools
+
+WHAT IS A MEMORY POOL?
+A memory pool pre-allocates a large block and divides it into fixed-size chunks.
+Perfect for scenarios with many same-sized allocations (e.g., game objects, particles).
+
+ADVANTAGES:
+- O(1) allocation/deallocation
+- No fragmentation
+- Better cache locality
+- Predictable performance
+
+REQUIREMENTS:
+
+1. MemoryPool* pool_create(size_t block_size, size_t block_count)
+   - Create pool with block_count blocks of block_size
+
+2. void* pool_alloc(MemoryPool* pool)
+   - Allocate one block (O(1))
+
+3. void pool_free(MemoryPool* pool, void* ptr)
+   - Free one block (O(1))
+
+4. int pool_is_full(MemoryPool* pool)
+   - Check if all blocks are allocated
+
+5. size_t pool_available(MemoryPool* pool)
+   - Return number of free blocks
+
+6. void pool_destroy(MemoryPool* pool)
+   - Clean up pool
+
+IMPLEMENTATION STRATEGY:
+Use a free list with indices or pointers:
+
+- Initially, all blocks are in the free list
+- On alloc: Pop from free list
+- On free: Push to free list
+
+MEMORY LAYOUT:
+[Block 0][Block 1][Block 2]...[Block N]
+Each block can store a "next" pointer when free
+
+BONUS CHALLENGES:
+- Thread-safe pool with mutexes
+- Pool statistics (utilization, peak usage)
+- Automatic expansion when full
+- Debug mode to detect double-free
+
+COMPILATION:
+gcc -Wall -Wextra -g -o test_pool test_pool.c memory_pool.c
+
+USE CASES:
+- Game engines (allocating entities)
+- Network servers (packet buffers)
+- Embedded systems (predictable allocation)

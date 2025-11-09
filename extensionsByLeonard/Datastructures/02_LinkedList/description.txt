@@ -1,0 +1,62 @@
+SINGLY LINKED LIST IMPLEMENTATION
+==================================
+
+DIFFICULTY: Easy-Medium
+ESTIMATED TIME: 45-60 minutes
+
+OBJECTIVE:
+Implement a singly linked list with common operations including insertion, deletion,
+and traversal.
+
+LEARNING GOALS:
+- Working with pointers and dynamic memory allocation
+- Understanding node-based data structures
+- Managing pointer relationships (next pointers)
+- Handling edge cases (empty list, single element, etc.)
+- Preventing memory leaks when deleting nodes
+
+REQUIREMENTS:
+Implement the following functions in linked_list.c:
+
+1. LinkedList* create_list()
+   - Initialize an empty linked list
+
+2. void insert_front(LinkedList* list, int value)
+   - Insert a new node at the beginning
+
+3. void insert_back(LinkedList* list, int value)
+   - Insert a new node at the end
+
+4. void insert_at(LinkedList* list, size_t index, int value)
+   - Insert at specific position (0-indexed)
+
+5. int delete_front(LinkedList* list, int* success)
+   - Remove and return the first element
+
+6. int delete_back(LinkedList* list, int* success)
+   - Remove and return the last element
+
+7. int find(LinkedList* list, int value)
+   - Return 1 if value exists, 0 otherwise
+
+8. size_t length(LinkedList* list)
+   - Return the number of nodes
+
+9. void reverse(LinkedList* list)
+   - Reverse the list in-place
+
+10. void destroy_list(LinkedList* list)
+    - Free all nodes and the list structure
+
+TIPS:
+- Always check if the list is empty before operations
+- Be careful with pointer manipulation, especially when deleting
+- Draw diagrams on paper to visualize pointer changes
+- For reverse, you need to change the 'next' pointers of all nodes
+- Don't forget to update both head and tail pointers
+
+COMPILATION:
+gcc -Wall -Wextra -g -o test_linked_list test_linked_list.c linked_list.c
+
+RUNNING TESTS:
+./test_linked_list

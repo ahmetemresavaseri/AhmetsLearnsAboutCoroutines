@@ -1,0 +1,40 @@
+DETECTING AND FIXING MEMORY LEAKS
+==================================
+
+DIFFICULTY: Easy-Medium
+ESTIMATED TIME: 45 minutes
+
+OBJECTIVE:
+Learn to detect and fix memory leaks using valgrind and good coding practices.
+
+LEARNING GOALS:
+- Understanding memory leak causes
+- Using valgrind to detect leaks
+- Proper malloc/free pairing
+- Handling error cases without leaking memory
+
+TASK:
+The provided code (leaky_program.c) has several memory leaks. Your job is to:
+1. Compile and run with valgrind to identify leaks
+2. Fix all memory leaks
+3. Verify with valgrind that all leaks are fixed
+
+COMMON LEAK PATTERNS TO FIND:
+- Missing free() calls
+- Losing pointer to allocated memory
+- Not freeing on error paths
+- Not freeing before reassignment
+
+USING VALGRIND:
+gcc -g -o leaky_program leaky_program.c
+valgrind --leak-check=full --show-leak-kinds=all ./leaky_program
+
+SUCCESS CRITERIA:
+Valgrind should report:
+"All heap blocks were freed -- no leaks are possible"
+
+TIPS:
+- Every malloc should have a corresponding free
+- Use valgrind's line numbers to locate leaks
+- Draw memory diagrams to track allocations
+- Consider using a tool like: valgrind --leak-check=full --track-origins=yes

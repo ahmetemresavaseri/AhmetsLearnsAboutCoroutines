@@ -1,0 +1,52 @@
+ARRAY PROBLEMS
+==============
+
+DIFFICULTY: Easy-Medium
+ESTIMATED TIME: 60-90 minutes
+
+OBJECTIVE:
+Solve common array manipulation problems to improve algorithmic thinking.
+
+PROBLEMS:
+
+1. REVERSE ARRAY
+   void reverse_array(int* arr, int size);
+   Reverse an array in-place
+   Example: [1,2,3,4,5] -> [5,4,3,2,1]
+
+2. FIND MAXIMUM
+   int find_max(int* arr, int size);
+   Find the maximum element in an array
+
+3. FIND SECOND LARGEST
+   int second_largest(int* arr, int size);
+   Find the second largest distinct element
+   Example: [3,1,4,4,2] -> 3
+
+4. REMOVE DUPLICATES
+   int remove_duplicates(int* arr, int size);
+   Remove duplicates from sorted array, return new size
+   Example: [1,1,2,2,3] -> [1,2,3], return 3
+
+5. ROTATE ARRAY
+   void rotate_left(int* arr, int size, int k);
+   Rotate array left by k positions
+   Example: [1,2,3,4,5], k=2 -> [3,4,5,1,2]
+
+6. TWO SUM
+   int* two_sum(int* arr, int size, int target, int* result_size);
+   Find two indices where arr[i] + arr[j] = target
+   Example: arr=[2,7,11,15], target=9 -> [0,1]
+
+7. MERGE SORTED ARRAYS
+   void merge_sorted(int* arr1, int size1, int* arr2, int size2, int* result);
+   Merge two sorted arrays into one sorted array
+
+TIPS:
+- Think about time and space complexity
+- Consider edge cases (empty array, single element, etc.)
+- Test with various inputs
+- Can you solve each problem in O(n) time?
+
+COMPILATION:
+gcc -Wall -Wextra -g -o array_problems array_problems.c test_arrays.c

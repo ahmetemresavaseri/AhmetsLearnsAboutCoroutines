@@ -1,0 +1,62 @@
+MEMORY ALIGNMENT AND PADDING
+=============================
+
+DIFFICULTY: Medium
+ESTIMATED TIME: 45 minutes
+
+OBJECTIVE:
+Understand memory alignment, struct padding, and how to optimize memory layout.
+
+LEARNING GOALS:
+- Why processors require alignment
+- How compilers add padding to structs
+- Using sizeof, offsetof, and _Alignof
+- Optimizing struct layout to reduce memory waste
+- Understanding #pragma pack
+
+TASKS:
+
+1. ANALYZE STRUCT SIZES
+   Given various structs, predict and verify their sizes:
+   - Calculate expected size with padding
+   - Use sizeof to verify
+   - Use offsetof to see member offsets
+
+2. OPTIMIZE STRUCT LAYOUT
+   Reorder struct members to minimize size while maintaining functionality
+
+3. ALIGNMENT REQUIREMENTS
+   - Print alignment requirements for different types
+   - Understand why double typically requires 8-byte alignment
+   - See what happens with #pragma pack(1)
+
+EXAMPLE STRUCTS TO ANALYZE:
+
+struct A {
+    char c;
+    int i;
+    short s;
+};
+
+struct B {
+    int i;
+    short s;
+    char c;
+};
+
+Which is smaller? Why?
+
+KEY CONCEPTS:
+- Alignment: Address must be multiple of type's alignment
+- Padding: Extra bytes added to satisfy alignment
+- offsetof(type, member): Get offset of member in struct
+- _Alignof(type): Get alignment requirement
+
+COMPILATION:
+gcc -Wall -Wextra -g -o alignment alignment.c
+
+TIPS:
+- Draw memory layouts on paper
+- Members are aligned to their own size (usually)
+- Structs are aligned to largest member alignment
+- Reordering largest-to-smallest often minimizes padding
