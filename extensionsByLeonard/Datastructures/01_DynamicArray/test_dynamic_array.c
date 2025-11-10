@@ -1,6 +1,8 @@
 #include "dynamic_array.h"
 #include <stdio.h>
 #include <assert.h>
+#include <stdlib.h>
+#include <string.h>
 
 // Test result tracking
 static int tests_passed = 0;
@@ -29,139 +31,175 @@ static int tests_failed = 0;
         } \
     } while(0)
 
+// Example struct to test with non-primitive types
+typedef struct {
+    int id;
+    char name[32];
+} Person;
+
 void test_create_and_destroy() {
     TEST("Create and destroy array");
-    DynamicArray* arr = create_array(5);
+    DynamicArray* arr = create_array(5, sizeof(int));
     ASSERT_TRUE(arr != NULL);
     ASSERT_EQ(size(arr), 0);
     ASSERT_EQ(capacity(arr), 5);
-    destroy_array(arr);
+    destroy_array(arr, NULL);
 }
 
 void test_push_and_size() {
     TEST("Push elements and check size");
-    DynamicArray* arr = create_array(2);
-
-    push(arr, 10);
+    DynamicArray* arr = create_array(2, sizeof(int));
+    printf("created struct");
+    int val1 = 10, val2 = 20, val3 = 30;
+    push(arr, &val1);
     ASSERT_EQ(size(arr), 1);
 
-    push(arr, 20);
+    push(arr, &val2);
     ASSERT_EQ(size(arr), 2);
 
-    push(arr, 30);
+    push(arr, &val3);
     ASSERT_EQ(size(arr), 3);
 
-    destroy_array(arr);
+    destroy_array(arr, NULL);
 }
 
 void test_get() {
     TEST("Get elements by index");
-    DynamicArray* arr = create_array(5);
+    DynamicArray* arr = create_array(5, sizeof(int));
     int success;
 
-    push(arr, 100);
-    push(arr, 200);
-    push(arr, 300);
+    int v1 = 100, v2 = 200, v3 = 300;
+    push(arr, &v1);
+    push(arr, &v2);
+    push(arr, &v3);
 
-    int val = get(arr, 0, &success);
+    int val;
+    success = get(arr, 0, &val);
     ASSERT_TRUE(success);
     ASSERT_EQ(val, 100);
 
-    val = get(arr, 1, &success);
+    success = get(arr, 1, &val);
     ASSERT_TRUE(success);
     ASSERT_EQ(val, 200);
 
-    val = get(arr, 2, &success);
+    success = get(arr, 2, &val);
     ASSERT_TRUE(success);
     ASSERT_EQ(val, 300);
 
     // Test out of bounds
-    val = get(arr, 10, &success);
+    success = get(arr, 10, &val);
     ASSERT_TRUE(!success);
 
-    destroy_array(arr);
+    destroy_array(arr, NULL);
 }
 
 void test_pop() {
     TEST("Pop elements");
-    DynamicArray* arr = create_array(3);
+    DynamicArray* arr = create_array(3, sizeof(int));
     int success;
 
-    push(arr, 1);
-    push(arr, 2);
-    push(arr, 3);
+    int v1 = 1, v2 = 2, v3 = 3;
+    push(arr, &v1);
+    push(arr, &v2);
+    push(arr, &v3);
 
-    int val = pop(arr, &success);
+    int val;
+    success = pop(arr, &val);
     ASSERT_TRUE(success);
     ASSERT_EQ(val, 3);
     ASSERT_EQ(size(arr), 2);
 
-    val = pop(arr, &success);
+    success = pop(arr, &val);
     ASSERT_TRUE(success);
     ASSERT_EQ(val, 2);
     ASSERT_EQ(size(arr), 1);
 
-    val = pop(arr, &success);
+    success = pop(arr, &val);
     ASSERT_TRUE(success);
     ASSERT_EQ(val, 1);
     ASSERT_EQ(size(arr), 0);
 
     // Pop from empty array
-    val = pop(arr, &success);
+    success = pop(arr, &val);
     ASSERT_TRUE(!success);
 
-    destroy_array(arr);
+    destroy_array(arr, NULL);
 }
 
 void test_auto_resize() {
     TEST("Automatic resizing");
-    DynamicArray* arr = create_array(2);
+    DynamicArray* arr = create_array(2, sizeof(int));
 
     ASSERT_EQ(capacity(arr), 2);
 
-    push(arr, 1);
-    push(arr, 2);
+    int v1 = 1, v2 = 2, v3 = 3;
+    push(arr, &v1);
+    push(arr, &v2);
     ASSERT_EQ(capacity(arr), 2);
 
     // This should trigger resize
-    push(arr, 3);
+    push(arr, &v3);
     ASSERT_TRUE(capacity(arr) >= 3);
     ASSERT_EQ(size(arr), 3);
 
     // Verify all elements are still accessible
-    int success;
-    ASSERT_EQ(get(arr, 0, &success), 1);
-    ASSERT_EQ(get(arr, 1, &success), 2);
-    ASSERT_EQ(get(arr, 2, &success), 3);
+    int val;
+    get(arr, 0, &val);
+    ASSERT_EQ(val, 1);
+    get(arr, 1, &val);
+    ASSERT_EQ(val, 2);
+    get(arr, 2, &val);
+    ASSERT_EQ(val, 3);
 
-    destroy_array(arr);
+    destroy_array(arr, NULL);
 }
 
 void test_large_sequence() {
     TEST("Large sequence of operations");
-    DynamicArray* arr = create_array(1);
+    DynamicArray* arr = create_array(1, sizeof(int));
 
     // Push 100 elements
     for (int i = 0; i < 100; i++) {
-        push(arr, i * 10);
+        int val = i * 10;
+        push(arr, &val);
     }
 
     ASSERT_EQ(size(arr), 100);
 
     // Verify some values
-    int success;
-    ASSERT_EQ(get(arr, 0, &success), 0);
-    ASSERT_EQ(get(arr, 50, &success), 500);
-    ASSERT_EQ(get(arr, 99, &success), 990);
+    int val;
+    get(arr, 0, &val);
+    ASSERT_EQ(val, 0);
+    get(arr, 50, &val);
+    ASSERT_EQ(val, 500);
+    get(arr, 99, &val);
+    ASSERT_EQ(val, 990);
 
-    destroy_array(arr);
+    destroy_array(arr, NULL);
 }
 
 // Add your own tests here!
 void test_custom() {
-    TEST("Custom test - Add your own!");
-    // Write your own test cases here
-    printf("  (No custom tests implemented yet)\n");
+    TEST("Custom test - Using struct types");
+
+    // Test with Person struct to demonstrate generic usage
+    DynamicArray* people = create_array(2, sizeof(Person));
+
+    Person p1 = {1, "Alice"};
+    Person p2 = {2, "Bob"};
+    Person p3 = {3, "Charlie"};
+
+    push(people, &p1);
+    push(people, &p2);
+    push(people, &p3);
+
+    ASSERT_EQ(size(people), 3);
+
+    Person retrieved;
+    get(people, 1, &retrieved);
+    ASSERT_EQ(retrieved.id, 2);
+
+    destroy_array(people, NULL);
 }
 
 int main() {

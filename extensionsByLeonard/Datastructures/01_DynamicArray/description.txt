@@ -1,48 +1,65 @@
-DYNAMIC ARRAY IMPLEMENTATION
-============================
+DYNAMIC ARRAY IMPLEMENTATION (GENERIC VERSION)
+==============================================
 
-DIFFICULTY: Easy
-ESTIMATED TIME: 30-45 minutes
+DIFFICULTY: Medium
+ESTIMATED TIME: 45-60 minutes
 
 OBJECTIVE:
-Implement a dynamic array (similar to C++'s vector or Java's ArrayList) that automatically
-resizes when it reaches capacity.
+Implement a generic dynamic array using void pointers that can store any data type.
+This is similar to C++'s vector or Java's ArrayList, but works with any type in C.
 
 LEARNING GOALS:
 - Understanding dynamic memory allocation with malloc/realloc/free
+- Working with void pointers for generic programming
+- Using memcpy for type-agnostic data copying
 - Managing capacity vs. size
 - Implementing automatic resizing strategies
 - Proper memory cleanup to avoid leaks
+- Understanding element_size tracking for generic containers
 
 REQUIREMENTS:
 Implement the following functions in dynamic_array.c:
 
-1. DynamicArray* create_array(size_t initial_capacity)
+1. DynamicArray* create_array(size_t initial_capacity, size_t element_size)
    - Allocate and initialize a new dynamic array
-   - Set initial capacity and size to 0
+   - Set initial capacity, size to 0, and element_size
+   - Allocate data buffer of size: initial_capacity * element_size
 
-2. void push(DynamicArray* arr, int value)
+2. void push(DynamicArray* arr, const void* value)
    - Add element to the end of the array
+   - Copy element_size bytes from value to the array
    - If array is full, double the capacity using realloc
+   - Use memcpy to copy the data
 
-3. int pop(DynamicArray* arr, int* success)
-   - Remove and return the last element
-   - Set success flag to 1 if successful, 0 if array is empty
+3. int pop(DynamicArray* arr, void* out_value)
+   - Remove the last element and copy it to out_value
+   - Return 1 if successful, 0 if array is empty
+   - Use memcpy to copy the data
 
-4. int get(DynamicArray* arr, size_t index, int* success)
-   - Get element at index
-   - Set success flag appropriately
+4. int get(DynamicArray* arr, size_t index, void* out_value)
+   - Get element at index and copy it to out_value
+   - Return 1 if successful, 0 if index out of bounds
+   - Use memcpy to copy the data
 
-5. size_t size(DynamicArray* arr)
+5. void* get_ptr(DynamicArray* arr, size_t index)
+   - Return pointer to element at index (for direct access)
+   - Return NULL if index out of bounds
+   - Calculate address: (char*)data + (index * element_size)
+
+6. size_t size(DynamicArray* arr)
    - Return current number of elements
 
-6. size_t capacity(DynamicArray* arr)
+7. size_t capacity(DynamicArray* arr)
    - Return current capacity
 
-7. void destroy_array(DynamicArray* arr)
+8. void destroy_array(DynamicArray* arr, ElementDestructor destructor)
+   - If destructor is provided, call it on each element
    - Free all allocated memory
 
 TIPS:
+- Use (char*) when doing pointer arithmetic with void*
+- memcpy is your friend for copying data
+- Element address calculation: (char*)data + (index * element_size)
 - A good growth strategy is to double capacity when full
 - Don't forget to check malloc/realloc return values
 - Always free memory when done
