@@ -49,7 +49,7 @@ void test_create_and_destroy() {
 void test_push_and_size() {
     TEST("Push elements and check size");
     DynamicArray* arr = create_array(2, sizeof(int));
-    printf("created struct");
+    printf("created struct\n");
     int val1 = 10, val2 = 20, val3 = 30;
     push(arr, &val1);
     ASSERT_EQ(size(arr), 1);
